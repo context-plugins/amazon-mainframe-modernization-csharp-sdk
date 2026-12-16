@@ -3,6 +3,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using AmazonMainframeModernization.Core;
 using AmazonMainframeModernization.Core.Exceptions;
+using AmazonMainframeModernization.Core.Models;
 using AmazonMainframeModernization.Core.Request;
 using AmazonMainframeModernization.Core.Response;
 using AmazonMainframeModernization.Errors;
@@ -36,6 +37,30 @@ public sealed class SignedBiUrl
     public Task<GetSignedBluinsightsUrlResponse> GetSignedBluinsightsUrl(RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/signed-bi-url"),
+            [],
+            [],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<GetSignedBluinsightsUrlResponse>(),
+            GetSignedBluinsightsUrlError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Get Signed Bluinsights Url
+    /// </summary>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="GetSignedBluinsightsUrlResponse"/> of <see cref="GetSignedBluinsightsUrlError"/> instance.</returns>
+    /// <remarks>
+    /// Gets a single sign-on URL that can be used to connect to AWS Blu Insights.
+    /// </remarks>
+    public Task<ApiResult<GetSignedBluinsightsUrlResponse, GetSignedBluinsightsUrlError>> GetSignedBluinsightsUrlAsResult(RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/signed-bi-url"),
             [],
             [],

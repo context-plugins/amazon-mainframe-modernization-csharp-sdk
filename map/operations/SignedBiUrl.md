@@ -11,6 +11,7 @@ Accessor: `client.SignedBiUrl` · Source: `src/AmazonMainframeModernization/Api/
 - **Auth**: `options.Sigv4`
 - **Signature**: `GetSignedBluinsightsUrl(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `GetSignedBluinsightsUrlResponse`
+- **Result**: `Task<ApiResult<GetSignedBluinsightsUrlResponse, GetSignedBluinsightsUrlError>> GetSignedBluinsightsUrlAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetSignedBluinsightsUrlError>` — **Case A (typed)**
 - **Error accessors**: `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

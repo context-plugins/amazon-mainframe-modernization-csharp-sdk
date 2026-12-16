@@ -12,6 +12,7 @@ Accessor: `client.EngineVersions` · Source: `src/AmazonMainframeModernization/A
 - **Signature**: `ListEngineVersions(ListEngineVersionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `engineType` ← `EngineType`, `nextToken` ← `NextToken`, `maxResults` ← `MaxResults`
 - **Returns**: `ListEngineVersionsResponse`
+- **Result**: `Task<ApiResult<ListEngineVersionsResponse, ListEngineVersionsError>> ListEngineVersionsAsResult(ListEngineVersionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListEngineVersionsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

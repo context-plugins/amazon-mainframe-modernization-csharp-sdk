@@ -55,4 +55,34 @@ public sealed class EngineVersions
             _auth.Sigv4,
             requestOptions,
             cancellationToken);
+
+    /// <summary>
+    /// List Engine Versions
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ListEngineVersionsResponse"/> of <see cref="ListEngineVersionsError"/> instance.</returns>
+    /// <remarks>
+    /// Lists the available engine versions.
+    /// </remarks>
+    public Task<ApiResult<ListEngineVersionsResponse, ListEngineVersionsError>> ListEngineVersionsAsResult(ListEngineVersionsRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/engine-versions"),
+            [],
+            [
+                new Param("engineType", request.EngineType),
+                new Param("nextToken", request.NextToken),
+                new Param("maxResults", request.MaxResults),
+            ],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<ListEngineVersionsResponse>(),
+            ListEngineVersionsError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
 }
